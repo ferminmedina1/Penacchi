@@ -69,7 +69,7 @@ Al crear desde **+ Nueva**, hay plantillas agrupadas para cierres, eventos espec
 
 El calendario permite ver las fechas por **Mes**, **Semana** o **Día**. Los botones **Interno** / **Web pública** cambian el contenido mostrado, no el período:
 
-- En la vista interna, usá **Shift+clic** para iniciar la selección en PC y **Ctrl+clic** (o **⌘+clic** en Mac) para agregar o quitar fechas puntuales. En iPhone, mantené pulsada una fecha para activar la selección y después tocá las demás. **+ Nueva** crea una entrada por cada fecha elegida; cada una queda limitada a ese día, sin afectar los intermedios.
+- En la vista interna y en **Web pública** (esta última con permiso para administrar el calendario web), usá **Shift+clic** para iniciar la selección en PC y **Ctrl+clic** (o **⌘+clic** en Mac) para agregar o quitar fechas puntuales. En iPhone, mantené pulsada una fecha para activar la selección y después tocá las demás. **+ Nueva** crea una entrada por cada fecha elegida; cada una queda limitada a ese día, sin afectar los intermedios.
 - El acceso al **calendario interno** y a la **vista previa del calendario web** se puede conceder por separado desde **Equipo → Qué puede hacer cada rol → Administrar permisos**.
 - **Fecha bloqueada**: nadie puede reservar ese día desde la web (lo valida también el servidor en `create_reservation`).
   Con *Mostrar el motivo en la web* el cliente ve el mensaje; si no, solo "No disponible".

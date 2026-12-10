@@ -112,6 +112,8 @@ boot({
     const seesBirthdays = hasPermission('birthdays.view');
     const seesReservations = hasPermission('reservas.view');
     const canCreateEntries = manageWeb || manageInternal || canNote;
+    // Selección múltiple: en la vista interna con cualquier permiso de carga; en la web, solo con el permiso web
+    const canSelect = () => mode === 'public' ? manageWeb : canCreateEntries;
     let mode = seesInternal ? 'internal' : 'public', calendarView = 'month', view = new Date(), sel = isoDay(), entries = [], births = [], resCount = {}, settings = {};
     let selectionMode = false;
     const selectedDates = new Set();
@@ -278,8 +280,8 @@ boot({
       $('#pubBanner').hidden = mode !== 'public';
       const multiActions = $('#multiActions');
       const count = selectedDates.size;
-      multiActions.hidden = mode !== 'internal' || !count;
-      multiActions.innerHTML = mode === 'internal' && count ? `
+      multiActions.hidden = !canSelect() || !count;
+      multiActions.innerHTML = canSelect() && count ? `
         <span>${count} ${count === 1 ? 'fecha seleccionada' : 'fechas seleccionadas'}</span>
         <small>PC: Shift+clic inicia · Ctrl+clic agrega o quita. iPhone: mantené pulsada una fecha y tocá las demás.</small>
         <button class="btn btn--line btn--sm" type="button" data-create-selected>Crear en estas fechas</button>
@@ -541,7 +543,7 @@ boot({
           return;
         }
         sel = cell.dataset.d;
-        if (mode === 'internal' && canCreateEntries && (selectionMode || ev.shiftKey || ev.ctrlKey || ev.metaKey)) {
+        if (canSelect() && (selectionMode || ev.shiftKey || ev.ctrlKey || ev.metaKey)) {
           selectionMode = true;
           if (selectedDates.has(sel)) selectedDates.delete(sel);
           else selectedDates.add(sel);
@@ -574,7 +576,7 @@ boot({
       picker.querySelector('[data-template-toggle]').focus();
     });
     $('#calGrid').addEventListener('pointerdown', ev => {
-      if (ev.pointerType !== 'touch' || mode !== 'internal' || !canCreateEntries) return;
+      if (ev.pointerType !== 'touch' || !canSelect()) return;
       const cell = ev.target.closest('.calx__cell');
       if (!cell) return;
       clearTimeout(pressTimer);
@@ -596,7 +598,7 @@ boot({
     $('#calGrid').addEventListener('pointercancel', () => { clearTimeout(pressTimer); pressTimer = 0; });
     app.addEventListener('dblclick', ev => {
       const cell = ev.target.closest('.calx__cell');
-      if (cell && !selectionMode && mode === 'internal' && canCreateEntries) openEditor();
+      if (cell && !selectionMode && canSelect()) openEditor();
     });
     app.addEventListener('change', async ev => {
       const c = ev.target.closest('[data-show]'); if (!c) return;
