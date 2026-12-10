@@ -213,13 +213,6 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
 
-  /* ---------- Historia: "Seguir leyendo" (solo visible en mobile) ---------- */
-  const storyMore = $('#storyMore');
-  if (storyMore) storyMore.addEventListener('click', () => {
-    const open = $('#historia').classList.toggle('is-open');
-    storyMore.setAttribute('aria-expanded', open);
-    storyMore.textContent = open ? 'Leer menos' : 'Seguir leyendo';
-  });
 
   /* ---------- Pestañas de la carta (accesibles con teclado) ---------- */
   const tablist = $('#carta [role="tablist"]');
@@ -631,7 +624,7 @@
     };
     new IntersectionObserver(([e]) => {
       clearInterval(timer);
-      if (e.isIntersecting) timer = setInterval(step, 9000);
+      if (e.isIntersecting) timer = setInterval(step, 5500);
     }).observe(slides);
   }
 
