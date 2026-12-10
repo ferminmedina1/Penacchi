@@ -258,9 +258,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
    ========================================================= */
 .story__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:center}
 .story__text{max-width:560px}
-.story__brand{width:min(150px,45%);margin:.65rem 0 .9rem}
-.story__brand img{width:100%;height:auto}
-.story__reserve{margin-top:.7rem}
+.story__reserve{display:table;margin-top:.4rem;padding-bottom:.1rem;font-family:var(--serif);font-style:italic;font-size:1.12rem;
+  color:var(--gold);text-decoration:none;border-bottom:1px solid var(--sand);transition:color .3s,border-color .3s}
+.story__reserve:hover{color:var(--gold-2);border-color:var(--gold)}
 .frame{position:relative;padding:14px;border:1px solid var(--sand-2)}
 .frame::before{content:"";position:absolute;inset:5px;border:1px solid var(--sand);pointer-events:none}
 .frame img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%}
