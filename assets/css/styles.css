@@ -741,6 +741,10 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
   background:var(--ivory);color:var(--coffee);overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75)}
 .pick[open]{display:flex;flex-direction:column;animation:pickIn .55s var(--ease-out)}
 .pick::backdrop{background:rgba(24,19,16,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+/* iOS Safari: el desenfoque del ::backdrop puede taparle el contenido al diálogo → sin blur, fondo un poco más oscuro */
+@supports (-webkit-touch-callout:none){
+  .pick::backdrop,.cart::backdrop,.scan::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(24,19,16,.72)}
+}
 @keyframes pickIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
 .pick__box{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;position:relative}
 .pick__close{position:absolute;top:.9rem;right:.9rem;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
@@ -897,8 +901,8 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
 /* Tablet: Historia apilada → texto completo y, debajo, el slideshow en franja */
 @media (min-width:641px) and (max-width:860px){
   .story__grid{gap:1.6rem}
-  .story__figure{max-width:none}
-  .story__slides{aspect-ratio:auto;height:clamp(200px,30svh,320px)}
+  .story__figure{width:clamp(220px,32svh,340px);max-width:100%;margin-inline:auto}
+  .story__slides{aspect-ratio:1/1}
   .story__slides picture img{object-position:50% 42%}
   .story__figure figcaption{display:none}
   .story__text{max-width:none}
@@ -935,10 +939,10 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
 
   /* ---------- Historia ---------- */
   .story__grid{grid-template-columns:1fr;gap:1rem}
-  .story__figure{max-width:none}
+  .story__figure{width:clamp(180px,30svh,280px);max-width:100%;margin-inline:auto}
   .frame{padding:7px}
   .frame::before{inset:3px}
-  .story__slides{aspect-ratio:auto;height:clamp(140px,22svh,210px)}
+  .story__slides{aspect-ratio:1/1}
   .story__slides picture,.story__slides::after{inset:7px}
   .story__slides picture img{object-position:50% 42%}
   .story__figure figcaption{display:none}
