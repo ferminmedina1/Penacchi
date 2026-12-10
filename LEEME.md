@@ -16,6 +16,9 @@ supabase/functions/mcp/    servidor MCP para "Conectar con Claude" (ya desplegad
 supabase/migrations/       esquema de la base (ya aplicado en el proyecto "Restaurants")
 supabase/seed_penacchi.sql alta del tenant Penacchi (ya aplicado)
 supabase/opciones_penacchi.sql  más opciones por plato de Penacchi (ya aplicado, idempotente)
+docs/QA.md                 checklist de pruebas
+docs/referencias-diseno/   capturas y referencias de diseño (no las usa el sitio)
+docs/fotos-originales/     fotos y logos originales; las versiones optimizadas están en assets/img/
 ```
 
 ## Pasos pendientes
