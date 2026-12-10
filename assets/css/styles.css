@@ -749,11 +749,12 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
   .pick::backdrop,.cart::backdrop,.scan::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(24,19,16,.72)}
 }
 @keyframes pickIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
-.pick__box{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;position:relative}
+/* flex:1 1 auto (no flex:1): Safari < 17 colapsa a 0 los hijos con base 0% en un diálogo de alto automático */
+.pick__box{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;position:relative}
 .pick__close{position:absolute;top:.9rem;right:.9rem;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   font-size:1.6rem;line-height:1;color:var(--coffee);background:rgba(249,248,243,.88);box-shadow:0 4px 14px -6px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
 .pick__close:hover{transform:rotate(90deg)}
-.pick__scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 1.8rem 1.4rem}
+.pick__scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 1.8rem 1.4rem}
 
 .pick__media{margin:1.4rem 0 0;position:relative;aspect-ratio:16/11;overflow:hidden;
   border-radius:46% 46% 4px 4px / 30% 30% 4px 4px;outline:1px solid rgba(154,116,32,.4);outline-offset:5px;background:var(--sand)}
