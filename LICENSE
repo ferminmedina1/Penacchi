@@ -1,0 +1,36 @@
+Copyright (c) 2026 Penacchi. Todos los derechos reservados.
+
+Este repositorio es público solo para que se pueda ver el sitio publicado. Eso NO
+otorga ninguna licencia ni permiso de uso.
+
+Sin la autorización previa y por escrito de Penacchi, queda prohibido copiar,
+reproducir, modificar, distribuir, publicar, sublicenciar, vender o usar en otro
+sitio o producto, total o parcialmente:
+
+  - el código fuente (HTML, CSS, JavaScript, SQL y funciones del servidor);
+  - el diseño, la estructura y la apariencia del sitio y del panel de administración;
+  - las fotografías, imágenes, logotipos, tipografías aplicadas y demás elementos gráficos;
+  - los textos, la carta, los nombres y la marca "Penacchi".
+
+Ver o descargar este repositorio no transfiere ningún derecho sobre su contenido.
+Las bibliotecas de terceros que el sitio carga (por ejemplo, supabase-js o las
+fuentes de Google Fonts) se rigen por sus propias licencias.
+
+Para consultas sobre permisos de uso, contactar a Penacchi.
+
+---
+
+Copyright (c) 2026 Penacchi. All rights reserved.
+
+This repository is public only so the published website can be viewed. It does NOT
+grant any license or permission.
+
+Without Penacchi's prior written permission, you may not copy, reproduce, modify,
+distribute, publish, sublicense, sell, or use in any other website or product, in
+whole or in part: the source code (HTML, CSS, JavaScript, SQL and server functions);
+the design, structure, and look and feel of the site and admin panel; the photographs,
+images, logos and other graphic elements; or the texts, menu, names and the
+"Penacchi" brand.
+
+Viewing or downloading this repository does not transfer any rights to its content.
+Third-party libraries loaded by the site are governed by their own licenses.

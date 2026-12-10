@@ -6,3 +6,7 @@ supabase/.branches/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Material privado (originales y referencias): vive fuera del repo
+docs/fotos-originales/
+docs/referencias-diseno/
