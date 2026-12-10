@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penacchi · Restaurante · Belgrano y Rodríguez, Tandil</title>
+  <meta name="description" content="Una casa con historia en Tandil, abierta para disfrutar el arte, la gastronomía y momentos que invitan a quedarse. Reservá tu mesa en Penacchi.">
+  <meta name="theme-color" content="#181310">
+  <meta property="og:title" content="Penacchi · Tandil">
+  <meta property="og:description" content="Una casa con historia en Tandil. Arte, gastronomía y momentos para quedarse. Reservá tu mesa en Penacchi.">
+  <meta property="og:image" content="assets/img/facade-night-1350.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181310'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%239A7420' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://xsuwatumccqwgciyhtry.supabase.co" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500&display=swap">
+
+  <link rel="preload" as="image" href="assets/img/facade-night-1350.webp" imagesrcset="assets/img/facade-night-800.webp 800w, assets/img/facade-night-1350.webp 1350w" imagesizes="100vw" type="image/webp">
+  <link rel="preload" as="image" href="assets/img/logo-ivory.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261210-story">
+  <script>
+    // Mantiene el telón cerrado hasta que terminen de cargar y decodificarse la carta y todas sus imágenes
+    (function(){var d=document.documentElement;d.classList.add('js','has-intro');
+      try{if(sessionStorage.getItem('pn-intro'))d.classList.add('is-repeat')}catch(e){}})();
+  </script>
+  <script src="assets/js/config.js" defer></script>
+  <script type="module" src="assets/js/scrollbar.js"></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/fechas.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/order.js?v=20261210-lazy" defer></script>
+</head>
+<body>
+<div class="page-scrollbar">
+  <div class="page-scrollbar__thumb" role="scrollbar" aria-label="Desplazamiento de página" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0"></div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <img class="intro__orn intro__orn--top" src="assets/img/ornament-sand.webp" alt="" width="360" height="72">
+    <p class="intro__word" data-split>PENACCHI</p>
+    <img class="intro__orn intro__orn--bottom" src="assets/img/ornament-sand.webp" alt="" width="360" height="72">
+    <p class="intro__place">Belgrano y Rodríguez · Tandil</p>
+    <div class="intro__bar" aria-hidden="true"><span id="introBar"></span></div>
+    <div class="intro__hint"><span>Deslizá para entrar</span><i class="intro__chev"></i></div>
+  </div>
+  <div class="intro__curtain intro__curtain--l"></div>
+  <div class="intro__curtain intro__curtain--r"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" aria-label="Penacchi, inicio">PENACCHI</a>
+  <nav class="nav__links" id="navLinks" aria-label="Principal">
+    <a href="#historia">Historia</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#carta">La Carta</a>
+    <a href="#casa">La Casa</a>
+    <a href="#visita">Visitanos</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="nav__cart" id="cartBtn" type="button" aria-label="Ver tu cuenta" aria-controls="cart" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="7.2" y="5.2" width="9.6" height="13.6" rx=".4"/><path d="M9.5 9h5M9.5 11.5h5M9.5 14h3"/></svg>
+      <span class="nav__cart-count" id="cartCount">0</span>
+    </button>
+    <a href="#reserveModal" class="btn btn--gold btn--sm" data-open-reserve aria-haspopup="dialog">Reservá</a>
+    <button class="nav__burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Penacchi">
+    <div class="hero__media" id="heroMedia">
+      <picture>
+        <source type="image/webp" srcset="assets/img/facade-night-800.webp 800w, assets/img/facade-night-1350.webp 1350w" sizes="100vw">
+        <img src="assets/img/facade-night-1350.jpg" alt="Fachada iluminada de la casona de Penacchi de noche" width="1350" height="1328" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__veil"></div>
+
+    <div class="hero__card">
+      <p class="eyebrow eyebrow--light hero__in" style="--d:.1s">Belgrano y Rodríguez · Tandil</p>
+      <h1 class="hero__in" style="--d:.25s">
+        <img class="hero__logo" src="assets/img/logo-ivory.webp" alt="Penacchi" width="640" height="280">
+      </h1>
+      <p class="hero__tag hero__in" style="--d:.45s">Para que la historia se siga escribiendo</p>
+      <a href="#reserveModal" class="btn btn--gold-soft hero__in" style="--d:.6s" data-open-reserve aria-haspopup="dialog">Reservá tu mesa</a>
+    </div>
+
+    <a href="#historia" class="hero__badge" aria-label="Muy pronto: ver más">
+      <span class="hero__badge-dot"></span> Muy pronto
+    </a>
+    <a href="#historia" class="hero__scroll" aria-label="Bajar"><span></span></a>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="story section section--ivory" id="historia">
+    <div class="wrap story__grid">
+      <div class="story__text">
+        <p class="eyebrow reveal">Nuestra historia</p>
+        <h2 class="title reveal">Las puertas están por abrirse…</h2>
+        <div class="rule reveal"><span></span><i></i><span></span></div>
+        <p class="lead reveal">
+          Una casa con historia, abierta para que cada quien viva su propia experiencia. Para quienes visitan Tandil y buscan algo más que un lugar donde comer: espacios que invitan a quedarse.
+        </p>
+        <p class="story__brand reveal"><img src="assets/img/logo-gold.webp" alt="Penacchi" width="640" height="280" loading="lazy" decoding="async"></p>
+        <p class="body reveal">
+          Aquí conviven el arte, la historia y la gastronomía. Del almuerzo tranquilo a la cena que se alarga sin apuro. Cruzar la puerta es viajar a otra época.
+        </p>
+        <button type="button" class="story__more" id="storyMore" aria-expanded="false">Seguir leyendo</button>
+        <a href="#reserveModal" class="btn btn--gold-soft story__reserve reveal" data-open-reserve aria-haspopup="dialog">Reservá tu mesa</a>
+        <p class="signature reveal">— La familia Penacchi</p>
+      </div>
+      <figure class="story__figure reveal reveal--img">
+        <div class="frame story__slides" id="storySlides">
+          <picture class="is-on" data-cap="El salón principal">
+            <source type="image/webp" srcset="assets/img/salon-principal-800.webp">
+            <img src="assets/img/salon-principal-800.jpg" alt="Salón principal de Penacchi con espejo dorado en arco, hogar de mármol y mesa vestida" width="800" height="1391" decoding="async" loading="lazy">
+          </picture>
+          <picture data-cap="La casona de noche"><img src="assets/img/facade-night-800.webp" alt="La casona iluminada de noche en Belgrano y Rodríguez" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="La escalera principal"><img src="assets/img/staircase-chandelier-card.webp" alt="Araña de cristal, óleo histórico y escalera principal de Penacchi" decoding="async" style="object-position:50% 40%" loading="lazy"></picture>
+          <picture data-cap="Las arañas de cristal"><source type="image/webp" srcset="assets/img/chandelier-540.webp"><img src="assets/img/chandelier-540.jpg" alt="Araña de cristal de la casona" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="La fachada de día"><source type="image/webp" srcset="assets/img/facade-day-540.webp"><img src="assets/img/facade-day-540.jpg" alt="Fachada de la casona de día" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="Atardecer en la terraza"><img src="assets/img/terrace-sunset-800.webp" alt="Atardecer sobre Tandil desde la terraza de Penacchi" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="La terraza"><img src="assets/img/terrace-table-720.webp" alt="Mesas de hierro forjado y flores en la terraza" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="La terraza de noche"><img src="assets/img/terrace-night-card.webp" alt="La terraza iluminada de noche junto a la cúpula de la casona" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="Espacio de chicos"><img src="assets/img/playroom-card.webp" alt="Espacio de chicos y Sala de Juegos" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+          <picture data-cap="La Piedra Movediza"><img src="assets/img/piedra-movediza-card.webp" alt="Mosaico de la Piedra Movediza en el hall de entrada" decoding="async" style="object-position:50% 50%" loading="lazy"></picture>
+        </div>
+        <figcaption id="storyCap" aria-live="off">El salón principal</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCIAS ============ -->
+  <section class="exp section section--dark" id="experiencias">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--sand reveal">Cuatro momentos, una casa</p>
+      <h2 class="title title--light reveal">Del mediodía a la noche</h2>
+      <div class="rule rule--left reveal"><span></span></div>
+
+      <div class="exp__grid">
+        <article class="card reveal" style="--d:0s">
+          <svg class="card__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg>
+          <p class="card__time">Mediodía</p>
+          <h3 class="card__title">Almuerzos</h3>
+          <p class="card__text">Menú de estación, pastas del día y la luz natural entrando por los ventanales de la casona.</p>
+          <ul class="card__tags"><li>Menú ejecutivo</li><li>Pastas caseras</li><li>Platos del día</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <svg class="card__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18l-9 11z"/><path d="M16 16v10M11 27h10"/><circle cx="21" cy="8" r="1.4"/></svg>
+          <p class="card__time">Atardecer</p>
+          <h3 class="card__title">Vermut &amp; Aperitivo</h3>
+          <p class="card__text">La hora del aperitivo a la italiana: vermut, spritz y una picada para compartir antes de la cena.</p>
+          <ul class="card__tags"><li>Spritz</li><li>Vermut de la casa</li><li>Tablas</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.2s">
+          <svg class="card__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5a11 11 0 1 0 6 18A9 9 0 0 1 21 5z"/></svg>
+          <p class="card__time">Noche</p>
+          <h3 class="card__title">Cenas</h3>
+          <p class="card__text">Bajo las arañas del salón principal: cocina de autor, servicio cuidado y sobremesas sin apuro.</p>
+          <ul class="card__tags"><li>Menú degustación</li><li>Carta de autor</li><li>Postres</li></ul>
+        </article>
+        <article class="card reveal" style="--d:.3s">
+          <svg class="card__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h10v6a5 5 0 0 1-10 0z"/><path d="M16 15v12M11 28h10"/></svg>
+          <p class="card__time">Siempre</p>
+          <h3 class="card__title">La Cava</h3>
+          <p class="card__text">Una selección de etiquetas argentinas e italianas, recomendadas para acompañar cada plato.</p>
+          <ul class="card__tags"><li>Maridajes</li><li>Vinos por copa</li><li>Eventos privados</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARTA ============ -->
+  <section class="menu section section--ivory" id="carta">
+    <div class="wrap">
+      <p class="eyebrow reveal">Lo que servimos</p>
+      <h2 class="title reveal">La Carta</h2>
+      <div class="rule rule--left reveal"><span></span></div>
+
+      <div class="tabs reveal" role="tablist" aria-label="Secciones de la carta">
+        <button role="tab" aria-selected="true" aria-controls="t-entradas" id="b-entradas">Entradas</button>
+        <button role="tab" aria-selected="false" aria-controls="t-pastas" id="b-pastas" tabindex="-1">Pastas</button>
+        <button role="tab" aria-selected="false" aria-controls="t-principales" id="b-principales" tabindex="-1">Principales</button>
+        <button role="tab" aria-selected="false" aria-controls="t-postres" id="b-postres" tabindex="-1">Postres</button>
+        <button role="tab" aria-selected="false" aria-controls="t-bebidas" id="b-bebidas" tabindex="-1">Cava &amp; Bar</button>
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+
+      <p class="menu__note">Tocá un plato para elegir cómo lo querés y sumarlo a tu cuenta. Los precios se muestran al escanear el QR de tu mesa.</p>
+
+      <div class="panel is-active" role="tabpanel" id="t-entradas" aria-labelledby="b-entradas">
+        <div class="menu__cols">
+          <button type="button" class="dish has-img" data-id="burrata-con-tomates-confitados" data-name="Burrata con tomates confitados"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/01-burrata-con-tomates-confitados.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Burrata con tomates confitados</span><span class="dish__price"></span></span><span class="dish__desc">Albahaca, oliva extra virgen y pan de masa madre.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="vitel-tone-de-la-casa" data-name="Vitel toné de la casa"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/02-vitel-tone-de-la-casa.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Vitel toné de la casa</span><span class="dish__price"></span></span><span class="dish__desc">Peceto braseado, salsa clásica y alcaparras fritas.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="carpaccio-de-lomo" data-name="Carpaccio de lomo"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/03-carpaccio-de-lomo.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Carpaccio de lomo</span><span class="dish__price"></span></span><span class="dish__desc">Rúcula, parmesano en lascas y limón.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="provoleta-penacchi" data-name="Provoleta Penacchi"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/04-provoleta-penacchi.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Provoleta Penacchi</span><span class="dish__price"></span></span><span class="dish__desc">Hierbas de la sierra, miel y nueces tostadas.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="tabla-de-fiambres-tandilenses" data-name="Tabla de fiambres tandilenses"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/05-tabla-de-fiambres-tandilenses.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Tabla de fiambres tandilenses</span><span class="dish__price"></span></span><span class="dish__desc">Salame, bondiola, quesos de la región y encurtidos.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="langostinos-al-ajillo" data-name="Langostinos al ajillo"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/06-langostinos-al-ajillo.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Langostinos al ajillo</span><span class="dish__price"></span></span><span class="dish__desc">Oliva, ajo laminado, guindilla y perejil.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="t-pastas" aria-labelledby="b-pastas" hidden>
+        <div class="menu__cols">
+          <button type="button" class="dish has-img" data-id="sorrentinos-de-jamon-y-queso" data-name="Sorrentinos de jamón y queso"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/07-sorrentinos-de-jamon-y-queso.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Sorrentinos de jamón y queso</span><span class="dish__price"></span></span><span class="dish__desc">Crema de hongos de pino o pomodoro.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="tagliatelle-al-ragu" data-name="Tagliatelle al ragú"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/08-tagliatelle-al-ragu.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Tagliatelle al ragú</span><span class="dish__price"></span></span><span class="dish__desc">Ragú de osobuco cocido ocho horas.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="ravioles-de-calabaza" data-name="Ravioles de calabaza"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/09-ravioles-de-calabaza.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Ravioles de calabaza</span><span class="dish__price"></span></span><span class="dish__desc">Manteca de salvia y almendras.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="risotto-de-hongos" data-name="Risotto de hongos"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/10-risotto-de-hongos.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Risotto de hongos</span><span class="dish__price"></span></span><span class="dish__desc">Hongos de estación, parmesano y aceite de trufa.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="noquis-de-papa" data-name="Ñoquis de papa"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/11-noquis-de-papa.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Ñoquis de papa</span><span class="dish__price"></span></span><span class="dish__desc">Cuatro quesos o salsa rosa.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="lasagna-de-la-nonna" data-name="Lasagna de la nonna"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/12-lasagna-de-la-nonna.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Lasagna de la nonna</span><span class="dish__price"></span></span><span class="dish__desc">Capas de pasta fresca, bolognesa y bechamel.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="t-principales" aria-labelledby="b-principales" hidden>
+        <div class="menu__cols">
+          <button type="button" class="dish has-img" data-id="ojo-de-bife" data-name="Ojo de bife"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/13-ojo-de-bife.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Ojo de bife</span><span class="dish__price"></span></span><span class="dish__desc">Papas rústicas, chimichurri de la casa.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="bondiola-braseada" data-name="Bondiola braseada"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/14-bondiola-braseada.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Bondiola braseada</span><span class="dish__price"></span></span><span class="dish__desc">Puré de batatas y reducción de malbec.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="pesca-del-dia" data-name="Pesca del día"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/15-pesca-del-dia.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Pesca del día</span><span class="dish__price"></span></span><span class="dish__desc">Vegetales grillados y salsa de alcaparras.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="cordero-patagonico" data-name="Cordero patagónico"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/16-cordero-patagonico.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Cordero patagónico</span><span class="dish__price"></span></span><span class="dish__desc">Cocción lenta, romero y papas al horno.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="milanesa-a-la-napolitana" data-name="Milanesa a la napolitana"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/17-milanesa-a-la-napolitana.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Milanesa a la napolitana</span><span class="dish__price"></span></span><span class="dish__desc">Lomo, jamón, mozzarella y pomodoro.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="pollo-de-campo" data-name="Pollo de campo"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/18-pollo-de-campo.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Pollo de campo</span><span class="dish__price"></span></span><span class="dish__desc">Limón, hierbas y vegetales asados.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="t-postres" aria-labelledby="b-postres" hidden>
+        <div class="menu__cols">
+          <button type="button" class="dish has-img" data-id="tiramisu" data-name="Tiramisú"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/19-tiramisu.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Tiramisú</span><span class="dish__price"></span></span><span class="dish__desc">Receta clásica, café de especialidad.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="panna-cotta" data-name="Panna cotta"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/20-panna-cotta.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Panna cotta</span><span class="dish__price"></span></span><span class="dish__desc">Frutos rojos de la sierra.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="flan-casero" data-name="Flan casero"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/21-flan-casero.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Flan casero</span><span class="dish__price"></span></span><span class="dish__desc">Dulce de leche y crema.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="volcan-de-chocolate" data-name="Volcán de chocolate"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/22-volcan-de-chocolate.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Volcán de chocolate</span><span class="dish__price"></span></span><span class="dish__desc">Helado de vainilla.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="t-bebidas" aria-labelledby="b-bebidas" hidden>
+        <div class="menu__cols">
+          <button type="button" class="dish has-img" data-id="vinos-por-copa" data-name="Vinos por copa"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/23-vinos-por-copa.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Vinos por copa</span><span class="dish__price"></span></span><span class="dish__desc">Selección semanal de tintos, blancos y espumantes.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="aperol-spritz" data-name="Aperol Spritz"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/24-aperol-spritz.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Aperol Spritz</span><span class="dish__price"></span></span><span class="dish__desc">Aperol, espumante y soda.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="negroni" data-name="Negroni"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/25-negroni.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Negroni</span><span class="dish__price"></span></span><span class="dish__desc">Gin, vermut rosso y Campari.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="vermut-de-la-casa" data-name="Vermut de la casa"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/26-vermut-de-la-casa.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Vermut de la casa</span><span class="dish__price"></span></span><span class="dish__desc">Con soda, naranja y aceitunas.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="cafe-y-digestivos" data-name="Café &amp; digestivos"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/27-cafe-y-digestivos.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Café &amp; digestivos</span><span class="dish__price"></span></span><span class="dish__desc">Espresso, limoncello y amaro.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+          <button type="button" class="dish has-img" data-id="sin-alcohol" data-name="Sin alcohol"><span class="dish__img"><img data-src="https://xsuwatumccqwgciyhtry.supabase.co/storage/v1/object/public/dish-images/157adabc-61a1-480f-825f-5f3833fc76cd/28-sin-alcohol.webp" alt="" decoding="async" width="240" height="300" loading="lazy"></span><span class="dish__body"><span class="dish__head"><span class="dish__name">Sin alcohol</span><span class="dish__price"></span></span><span class="dish__desc">Limonadas, aguas saborizadas y jugos.</span><span class="dish__more">Elegí tus opciones</span></span><span class="dish__add" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LA CASA (galería por espacios) ============ -->
+  <section class="house section section--dark" id="casa">
+    <div class="wrap">
+      <div class="house__head reveal">
+        <div>
+          <p class="eyebrow eyebrow--sand">Patrimonio de Tandil</p>
+          <h2 class="title title--light">La Casa</h2>
+          <div class="rule rule--left"><span></span></div>
+        </div>
+        <div class="house__tabs" role="tablist" aria-label="Espacios de la casa">
+          <button type="button" role="tab" aria-selected="true" aria-controls="h-penacchi" data-hslide="0"><span>01</span>Penacchi</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="h-terraza" data-hslide="1" tabindex="-1"><span>02</span>La terraza al atardecer</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="h-juegos" data-hslide="2" tabindex="-1"><span>03</span>Sala de Juegos</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="h-hall" data-hslide="3" tabindex="-1"><span>04</span>Hall de entrada con barra</button>
+        </div>
+      </div>
+
+      <div class="house__stage reveal" id="houseStage">
+        <button class="house__arrow house__arrow--prev" type="button" data-hdir="-1" aria-label="Espacio anterior" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 7l-5 5 5 5"/></svg>
+        </button>
+
+        <div class="house__viewport">
+          <div class="house__track" id="houseTrack">
+
+            <!-- 1. Penacchi -->
+            <div class="house__slide" role="tabpanel" id="h-penacchi" aria-label="Penacchi">
+              <div class="gallery gallery--trio">
+                <button class="g" type="button" data-full="assets/img/facade-night-1350.webp" data-alt="La casona iluminada de noche en Belgrano y Rodríguez">
+                  <img src="assets/img/facade-night-800.webp" alt="La casona iluminada de noche en Belgrano y Rodríguez" width="800" height="787" decoding="async" loading="lazy">
+                  <span class="g__cap">Fachada histórica · Belgrano y Rodríguez</span>
+                </button>
+                <button class="g" type="button" data-full="assets/img/staircase-chandelier-full.webp" data-alt="Araña de cristal, óleo histórico y escalera principal de Penacchi">
+                  <img src="assets/img/staircase-chandelier-card.webp" alt="Araña de cristal, óleo histórico y escalera principal de Penacchi" width="800" height="1383" decoding="async" loading="lazy">
+                  <span class="g__cap">Escalera principal y araña de cristal</span>
+                </button>
+                <blockquote class="g g--quote">
+                  <img src="assets/img/ornament-gold.webp" alt="" width="360" height="72" loading="lazy">
+                  <p>“Una casa que respeta su pasado y abre sus puertas para escribir lo que viene.”</p>
+                  <cite class="g__sub">Penacchi · Casona restaurada</cite>
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- 2. La terraza al atardecer -->
+            <div class="house__slide" role="tabpanel" id="h-terraza" aria-label="La terraza al atardecer" aria-hidden="true">
+              <div class="gallery gallery--three">
+                <button class="g" type="button" data-full="assets/img/terrace-sunset-full.webp" data-alt="Atardecer sobre Tandil desde la terraza de Penacchi">
+                  <img src="assets/img/terrace-sunset-800.webp" alt="Atardecer sobre Tandil desde la terraza de Penacchi" width="800" height="1421" decoding="async" loading="lazy">
+                  <span class="g__cap">La terraza al atardecer</span>
+                </button>
+                <button class="g" type="button" data-full="assets/img/terrace-table-full.webp" data-alt="Mesas de hierro forjado y flores en la terraza">
+                  <img src="assets/img/terrace-table-720.webp" alt="Mesas de hierro forjado y flores en la terraza" width="720" height="1279" decoding="async" loading="lazy">
+                  <span class="g__cap">Mesas al aire libre</span>
+                </button>
+                <button class="g" type="button" data-full="assets/img/terrace-night-full.webp" data-alt="La terraza iluminada de noche junto a la cúpula de la casona">
+                  <img src="assets/img/terrace-night-card.webp" alt="La terraza iluminada de noche junto a la cúpula de la casona" width="800" height="1247" decoding="async" loading="lazy">
+                  <span class="g__cap">Terraza de noche y cúpula</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. El espacio de chicos / Sala de Juegos -->
+            <div class="house__slide" role="tabpanel" id="h-juegos" aria-label="El espacio de chicos y Sala de Juegos" aria-hidden="true">
+              <div class="gallery gallery--feature">
+                <button class="g" type="button" data-full="assets/img/playroom-full.webp" data-alt="Espacio de chicos y Sala de Juegos con consolas, living y metegol">
+                  <img src="assets/img/playroom-card.webp" alt="Espacio de chicos y Sala de Juegos con consolas, living y metegol" width="1000" height="750" decoding="async" loading="lazy">
+                  <span class="g__cap">Espacio de chicos · Sala de Juegos</span>
+                </button>
+                <div class="g g--quote">
+                  <p class="eyebrow eyebrow--sand" style="margin:0">En familia</p>
+                  <h3 class="g__heading">Espacio de chicos<br>&amp; Sala de Juegos</h3>
+                  <p class="g__body">Un ambiente propio con consola, metegol y livings cómodos para que chicos y adolescentes disfruten a su ritmo mientras la sobremesa continúa sin apuro en los salones.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Hall de entrada con barra -->
+            <div class="house__slide" role="tabpanel" id="h-hall" aria-label="Hall de entrada con barra" aria-hidden="true">
+              <div class="gallery gallery--split">
+                <div class="g g--pending">
+                  <img class="g__orn" src="assets/img/ornament-gold.webp" alt="" width="360" height="72" loading="lazy">
+                  <p class="eyebrow eyebrow--sand" style="margin:0">Hall de entrada con barra</p>
+                  <h3 class="g__heading">Imagen pendiente<br>y la Piedra Movediza</h3>
+                  <p class="g__body">Estamos dando los últimos retoques a la barra de recepción del hall principal. A sus pies, el piso conserva engarzado en terrazo y bronce el emblema de Tandil.</p>
+                </div>
+                <button class="g" type="button" data-full="assets/img/piedra-movediza-full.webp" data-alt="Mosaico artesanal de la Piedra Movediza en el piso del hall de entrada">
+                  <img src="assets/img/piedra-movediza-card.webp" alt="Mosaico artesanal de la Piedra Movediza en el piso del hall de entrada" width="462" height="427" decoding="async" loading="lazy">
+                  <span class="g__cap">La Piedra Movediza · Mosaico del hall</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="house__arrow house__arrow--next" type="button" data-hdir="1" aria-label="Siguiente espacio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISITANOS ============ -->
+  <section class="visit section section--ivory" id="visita">
+    <div class="wrap visit__grid">
+      <div class="visit__box reveal">
+        <p class="eyebrow">Belgrano y Rodríguez · Tandil</p>
+        <h2 class="title">Muy pronto</h2>
+        <div class="rule"><span></span><i></i><span></span></div>
+        <p class="body">Estamos dando los últimos detalles. Dejanos tu correo y sé de los primeros en reservar mesa para la noche de apertura.</p>
+
+        <form class="notify" id="notify" novalidate>
+          <label class="sr-only" for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          <button class="btn btn--gold" type="submit">Avisame</button>
+        </form>
+        <p class="notify__msg" id="notifyMsg" role="status" aria-live="polite"></p>
+
+        <dl class="info">
+          <div><dt>Dirección</dt><dd>Belgrano esq. Rodríguez<br>Tandil, Buenos Aires</dd></div>
+          <div><dt>Horarios</dt><dd>Se anunciarán<br>con la apertura</dd></div>
+          <div><dt>Seguinos</dt><dd><a href="https://www.instagram.com/penacchitandil/" target="_blank" rel="noopener">@penacchitandil</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="visit__map reveal reveal--img" id="map" data-src="https://www.google.com/maps?q=Belgrano+y+Rodriguez,+Tandil,+Buenos+Aires&output=embed">
+        <button type="button" class="map__load">
+          <img src="assets/img/ornament-gold.webp" alt="" width="360" height="72" loading="lazy">
+          <span>Ver mapa</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <img class="footer__logo" src="assets/img/logo-ivory.webp" alt="Penacchi" width="640" height="280" loading="lazy">
+  <p class="footer__place">Belgrano y Rodríguez · Tandil</p>
+  <nav class="footer__links" aria-label="Pie">
+    <a href="#historia">Historia</a><a href="#carta">La Carta</a><a href="#casa">La Casa</a><a href="#visita">Visitanos</a><a href="https://www.instagram.com/penacchitandil/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <p class="footer__copy">© <span id="year">2026</span> Penacchi. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Aviso "agregado a tu cuenta" -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Tu cuenta -->
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <div class="cart__head">
+    <div>
+      <p class="eyebrow" id="cartTable">Sin mesa asignada</p>
+      <h2 class="cart__title" id="cartTitle">Tu cuenta</h2>
+    </div>
+    <button class="cart__close" type="button" data-close aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="cart__body" id="cartBody"><!-- render JS --></div>
+
+  <div class="cart__foot" id="cartFoot"><!-- render JS --></div>
+</dialog>
+
+<!-- Detalle del plato: opciones, extras, cantidad -->
+<dialog class="pick" id="pick" aria-labelledby="pickTitle">
+  <form class="pick__box" id="pickForm" novalidate><!-- render JS --></form>
+</dialog>
+
+<!-- Escanear QR de la mesa -->
+<dialog class="scan" id="scan" aria-labelledby="scanTitle">
+  <button class="cart__close" type="button" data-close aria-label="Cerrar">×</button>
+  <p class="eyebrow">Paso final</p>
+  <h2 class="cart__title" id="scanTitle">Escaneá el QR de tu mesa</h2>
+  <p class="scan__hint">Apuntá la cámara al código que está sobre la mesa.</p>
+  <div class="scan__view">
+    <video id="scanVideo" playsinline muted></video>
+    <span class="scan__frame" aria-hidden="true"></span>
+    <p class="scan__status" id="scanStatus">Activando cámara…</p>
+  </div>
+  <form class="scan__manual" id="scanManual">
+    <label for="scanCode">¿No funciona la cámara? Ingresá el código de la mesa</label>
+    <div><input id="scanCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn btn--gold btn--sm" type="submit">Confirmar</button></div>
+  </form>
+</dialog>
+
+<!-- Lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
+  <button class="lightbox__close" type="button" aria-label="Cerrar">×</button>
+  <img alt="" loading="lazy">
+</dialog>
+
+<!-- ============ POP-UP DE RESERVA ============ -->
+<dialog class="rmodal" id="reserveModal" aria-labelledby="reserveTitle">
+  <button class="rmodal__close" type="button" aria-label="Cerrar">×</button>
+  <div class="reserve" id="reservar">
+    <img class="rmodal__orn" src="assets/img/ornament-gold.webp" alt="" width="360" height="72" loading="lazy">
+    <p class="eyebrow rmodal__eyebrow">Belgrano y Rodríguez · Tandil</p>
+    <h2 class="rmodal__title" id="reserveTitle">Reservá tu mesa</h2>
+
+    <ol class="rsteps" aria-label="Pasos de la reserva">
+      <li class="is-on"><span>Fecha</span></li>
+      <li><span>Hora</span></li>
+      <li><span>Quién</span></li>
+      <li><span>Detalles</span></li>
+    </ol>
+
+    <!-- Resumen de lo elegido: cada parte lleva de vuelta a su paso -->
+    <p class="rsum" id="reserveSum" hidden></p>
+
+    <form class="reserve__form" id="reserveForm" novalidate autocomplete="on">
+      <div class="rstage">
+        <!-- Paso 1 · Fecha: calendario propio con bloqueos y fechas especiales -->
+        <fieldset class="rstep is-on" data-step="0">
+          <legend class="sr-only">Elegí la fecha</legend>
+          <input type="hidden" name="date" required>
+          <div class="rcal" id="reserveCal">
+            <div class="rcal__head">
+              <button type="button" class="rcal__nav" data-cal="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <p class="rcal__month" aria-live="polite"></p>
+              <button type="button" class="rcal__nav" data-cal="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="rcal__week" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="rcal__grid" role="grid"></div>
+            <p class="rcal__info" aria-live="polite"></p>
+          </div>
+        </fieldset>
+        <!-- Paso 2 · Hora y personas -->
+        <fieldset class="rstep" data-step="1" disabled>
+          <legend class="sr-only">Hora y personas</legend>
+          <div class="rpick reserve__full">
+            <p class="rpick__label">Hora</p>
+            <div class="rchips rchips--time" id="reserveTimes"></div>
+          </div>
+          <div class="rpick reserve__full">
+            <p class="rpick__label">Personas</p>
+            <div class="rchips rchips--people" id="reservePeople"></div>
+            <div class="rmore" id="reserveMore" hidden>
+              <div class="qty qty--lg"><button type="button" data-more="-1" aria-label="Menos">−</button><span id="reserveMoreN">9</span><button type="button" data-more="1" aria-label="Más">+</button></div>
+              <button type="button" class="btn btn--gold btn--sm" data-more-ok>Continuar</button>
+            </div>
+          </div>
+        </fieldset>
+        <!-- Paso 3 · Quién -->
+        <fieldset class="rstep" data-step="2" disabled>
+          <legend class="sr-only">Tus datos</legend>
+          <label class="rfield reserve__full"><input name="name" required minlength="2" maxlength="80" autocomplete="name" enterkeyhint="next" placeholder=" "><span>Nombre y apellido</span></label>
+          <label class="rfield reserve__full"><input name="phone" type="tel" required minlength="6" maxlength="30" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder=" "><span>Teléfono / WhatsApp</span></label>
+        </fieldset>
+        <!-- Paso 4 · Detalles -->
+        <fieldset class="rstep" data-step="3" disabled>
+          <legend class="sr-only">Detalles</legend>
+          <label class="rfield reserve__full"><input name="email" type="email" maxlength="120" autocomplete="email" placeholder=" "><span>Correo <small>(opcional)</small></span></label>
+          <label class="rfield reserve__full"><input name="birthday" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder=" " pattern="(0?[1-9]|[12]\d|3[01])/(0?[1-9]|1[0-2])(/(19|20)\d\d)?"><span>Tu cumpleaños <small>(opcional · dd/mm)</small></span><em class="rfield__hint">Te esperamos con una sorpresa ese día.</em></label>
+          <label class="rfield reserve__full"><input name="note" maxlength="300" placeholder=" "><span>Comentarios <small>(opcional)</small></span><em class="rfield__hint">Aniversario, silla para bebé, alergias…</em></label>
+          <button class="btn btn--gold reserve__full" type="submit">Solicitar reserva</button>
+        </fieldset>
+        <!-- Listo -->
+        <div class="rstep rstep--done" data-step="4" aria-live="polite">
+          <p class="rmodal__done-title">¡Gracias!</p>
+          <p class="rmodal__done" id="reserveDone"></p>
+          <button class="btn btn--gold" type="button" data-rclose>Cerrar</button>
+        </div>
+      </div>
+
+      <div class="rnav">
+        <button class="rnav__back" type="button" data-rback hidden>← Volver</button>
+        <p class="notify__msg" id="reserveMsg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+</body>
+</html>
