@@ -994,7 +994,9 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
   .g{height:auto;min-height:0}
   .gallery--trio{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
   .gallery--trio .g--quote{grid-column:1/-1}
-  .gallery--three{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr)}
+  /* Terraza: foto protagonista a la izquierda (alto completo) + dos apiladas a la derecha */
+  .gallery--three{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .gallery--three .g:first-child{grid-row:1/-1}
   .gallery--three .g:last-child{grid-column:auto}
   .gallery--feature{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .gallery--split{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -1006,7 +1008,7 @@ button.g:hover::after{border-color:rgba(220,210,186,.5)}
   .g--quote .g__body,.g--pending .g__body{font-size:.9rem;line-height:1.45;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
   .g__cap{padding:1.6rem .75rem .65rem;font-size:.5rem;letter-spacing:.16em}
-  .gallery--three .g__cap{font-size:.45rem;letter-spacing:.12em;padding-inline:.5rem}
+  .gallery--three .g__cap{letter-spacing:.14em;line-height:1.5;padding-inline:.65rem}
 
   /* ---------- Visitanos ---------- */
   .visit__grid{gap:.8rem}
