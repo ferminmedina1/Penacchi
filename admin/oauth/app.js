@@ -5,7 +5,10 @@ import { sb, configured, esc, $, showLogin, ROLE_LABEL, capsList, developerEmail
 
 const id = new URLSearchParams(location.search).get('authorization_id');
 
-const screen = html => { document.body.innerHTML = `<div class="login consent"><form onsubmit="return false">${html}</form></div>`; };
+const screen = html => {
+  document.body.innerHTML = `<div class="login consent"><form>${html}</form></div>`;
+  document.querySelector('.consent form').addEventListener('submit', e => e.preventDefault()); // la CSP bloquea handlers inline
+};
 const message = (title, text) => screen(`<h1>${esc(title)}</h1><p>${text}</p>`);
 
 async function run() {

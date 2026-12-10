@@ -4,6 +4,8 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Escapa texto que viene de la base (títulos y mensajes del calendario) antes de meterlo en HTML
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- Intro: abre el telón recién cuando la carta y todas las imágenes están decodificadas ---------- */
   const intro = $('#intro');
@@ -404,10 +406,10 @@
     };
     const describe = iso => {
       const d = dayInfo(iso);
-      const tags = [...d.specials.map(s => s.title), ...d.fechas.map(f => f.title)];
-      if (d.block) return { warn: true, html: `<strong>${longDate(iso)}</strong> · ${d.block.message || d.block.title || 'No tomamos reservas ese día.'}` };
+      const tags = [...d.specials.map(s => s.title), ...d.fechas.map(f => f.title)].map(esc);
+      if (d.block) return { warn: true, html: `<strong>${longDate(iso)}</strong> · ${esc(d.block.message || d.block.title || 'No tomamos reservas ese día.')}` };
       const extra = d.specials.find(s => s.message)?.message;
-      return { html: `<strong>${longDate(iso)}</strong>${tags.length ? ' · ' + tags.join(' · ') : ''}${extra ? `<br>${extra}` : ''}` };
+      return { html: `<strong>${longDate(iso)}</strong>${tags.length ? ' · ' + tags.join(' · ') : ''}${extra ? `<br>${esc(extra)}` : ''}` };
     };
     const showInfo = iso => {
       if (!iso) { const s = rf.date.value; info.classList.remove('is-warn'); info.innerHTML = s ? describe(s).html : 'Elegí el día de tu visita.'; return; }
@@ -493,7 +495,7 @@
       if (rf.date.value && cur > 0) {
         const tag = dayInfo(rf.date.value).specials[0];
         parts.push(`<button type="button" data-goto="0">${shortDate(rf.date.value)}</button>`);
-        if (tag) parts.push(`<button type="button" class="is-tag" data-goto="0" style="--c:${tag.color || '#9A7420'}">${tag.title}</button>`);
+        if (tag) parts.push(`<button type="button" class="is-tag" data-goto="0" style="--c:${tag.color || '#9A7420'}">${esc(tag.title)}</button>`);
       }
       const t = rf.querySelector('input[name="time"]:checked')?.value;
       if (t && cur > 1) parts.push(`<button type="button" data-goto="1">${t} h</button>`, `<button type="button" data-goto="1">${people()} ${people() === 1 ? 'persona' : 'personas'}</button>`);

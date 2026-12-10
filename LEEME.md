@@ -143,3 +143,18 @@ Desde el diálogo se genera una URL personal y se muestra el comando para agrega
 
 Redesplegar el servidor después de cambiarlo:
 `supabase functions deploy mcp --project-ref xsuwatumccqwgciyhtry --no-verify-jwt --use-api`
+
+## Seguridad
+
+- **Datos**: todas las tablas tienen RLS; con la clave publicable solo se pueden usar las funciones `/rpc` públicas
+  (carta, calendario, reservas, pedidos de mesa, pedir la cuenta, suscripción).
+- **Textos de la base**: todo lo que escribe un cliente o el equipo se escapa con `esc()` antes de mostrarse como HTML
+  (incluidos los avisos `toast()` del panel, que aceptan HTML). Mantener esa regla en código nuevo.
+- **Content-Security-Policy** (meta en cada página): el navegador solo ejecuta scripts del sitio y de `cdn.jsdelivr.net`
+  (panel). Si se agrega un script en línea al `index.html`, hay que actualizar su hash `sha256-…` en la CSP.
+- **Límites anti-abuso** (`supabase/migrations/20261211130000_public_rate_limits.sql`): intentos por IP y topes por
+  restaurante en reservas, suscripciones, pedidos, pedir la cuenta y consulta de mesa.
+- **Panel**: no se muestra dentro de otra página (anti-clickjacking) y en **Mi perfil → Sesiones abiertas** se puede
+  cerrar la sesión en todos los dispositivos.
+- **En el panel de Supabase**: desactivar "Allow new users to sign up" (el equipo entra por invitación) y activar
+  "Leaked password protection".

@@ -1,4 +1,4 @@
-import { boot, ctx, sb, $, esc, toast, ago, displayRole, capsList, openClaudeDialog } from '../assets/admin.js';
+import { boot, ctx, sb, $, esc, toast, ago, displayRole, capsList, openClaudeDialog, confirmDialog } from '../assets/admin.js';
 
 boot({
   page: 'perfil',
@@ -59,6 +59,12 @@ boot({
           <div id="claudeState"><p class="muted">Cargando…</p></div>
           <div class="profile__actions"><button class="btn btn--line" type="button" id="claude">Conectar con Claude</button></div>
         </section>
+
+        <section class="card">
+          <h2>Sesiones abiertas</h2>
+          <p class="muted profile__help">Si perdiste el celular o entraste desde una computadora ajena, cerrá tu sesión en todos los dispositivos. Vas a tener que volver a entrar con tu contraseña.</p>
+          <div class="profile__actions"><button class="btn btn--line" type="button" id="logoutAll">Cerrar sesión en todos los dispositivos</button></div>
+        </section>
       </div>`;
 
     /* datos personales */
@@ -117,6 +123,13 @@ boot({
         ? `<p><span class="claude__dot"></span> Conectado con URL personal desde el ${esc(new Date(data.created_at).toLocaleDateString('es-AR', { day: 'numeric', month: 'long' }))}.
              ${data.last_used_at ? `Último uso ${esc(ago(data.last_used_at))}.` : 'Claude todavía no la usó.'}</p>`
         : '<p class="muted">Todavía no conectaste Claude.</p>';
+    };
+    /* sesiones: invalida los tokens de refresco de todos los dispositivos */
+    $('#logoutAll').onclick = async () => {
+      if (!(await confirmDialog('Se va a cerrar tu sesión en todos los dispositivos, incluido este.', { title: 'Cerrar todas las sesiones', confirmLabel: 'Cerrar sesiones', cancelLabel: 'Cancelar' }))) return;
+      const { error } = await sb.auth.signOut({ scope: 'global' });
+      if (error) return toast('No se pudieron cerrar las sesiones. Probá de nuevo.', true);
+      location.reload();
     };
     $('#claude').onclick = () => { openClaudeDialog(); $('#claudeDlg').addEventListener('close', claudeState, { once: true }); };
     claudeState();

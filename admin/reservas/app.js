@@ -323,7 +323,7 @@ boot({
           && Math.abs(minutes(r.time) - minutes(reservation.time)) <= 120 && r.status !== 'cancelada');
         if (conflict) {
           s.value = previous;
-          toast(`La mesa ya está reservada cerca de esa hora para ${conflict.name}.`, true);
+          toast(`La mesa ya está reservada cerca de esa hora para ${esc(conflict.name)}.`, true);
           return;
         }
       }

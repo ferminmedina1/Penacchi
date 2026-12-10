@@ -2,6 +2,12 @@
 import '../../assets/js/scrollbar.js';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
+// Anti-clickjacking: el panel nunca se muestra dentro de otra página (GitHub Pages no permite X-Frame-Options)
+if (window.top !== window.self) {
+  document.documentElement.innerHTML = '';
+  throw new Error('El panel no se puede mostrar dentro de otra página.');
+}
+
 const C = window.PENACCHI_CONFIG || {};
 export const configured = !!(C.supabaseUrl && C.supabaseKey);
 /* "Recordar mis datos": con la casilla marcada la sesión se guarda en localStorage
@@ -106,7 +112,7 @@ export function dbErrorMessage(error, fallback = 'No se pudo guardar.') {
   if (code === '23514' || /check constraint/.test(msg)) return 'El valor ingresado está fuera del rango permitido.';
   if (code === '42501' || /permission|policy/.test(msg)) return 'No tenés permiso para realizar este cambio.';
   if (code === '23503') return 'No se puede completar porque el dato está en uso.';
-  return fallback;
+  return esc(fallback); // puede traer el mensaje del servidor; toast() lo muestra como HTML
 }
 
 /* Campanita para avisos (WebAudio, sin archivos) */

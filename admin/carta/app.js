@@ -519,7 +519,7 @@ boot({
         toast('Foto actualizada.');
         await load();
       } catch (err) {
-        toast(err.message && !err.statusCode ? err.message : 'No se pudo subir la foto.', true);
+        toast(err.message && !err.statusCode ? esc(err.message) : 'No se pudo subir la foto.', true);
         photoSubmit.disabled = false;
       } finally {
         photoSubmit.textContent = 'Reemplazar imagen';
